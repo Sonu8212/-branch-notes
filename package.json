@@ -1,0 +1,65 @@
+{
+  "name": "branch-notes",
+  "displayName": "Branch Notes",
+  "description": "Attach private sticky notes to each git branch. Auto-shows when you switch branches. Invisible to git.",
+  "version": "1.0.0",
+  "publisher": "sonu8212",
+  "author": { "name": "Sonu" },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "keywords": ["git", "branch", "notes", "sticky", "reminder", "context", "productivity"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "branchNotes.openNote",
+        "title": "Branch Notes: Open Note for Current Branch"
+      },
+      {
+        "command": "branchNotes.clearNote",
+        "title": "Branch Notes: Clear Note for Current Branch"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "branchNotes",
+          "title": "Branch Notes",
+          "icon": "images/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "branchNotes": [
+        {
+          "type": "webview",
+          "id": "branchNotes.panel",
+          "name": "Branch Notes"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Branch Notes",
+      "properties": {
+        "branchNotes.showOnSwitch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show a popup when switching branches that have a note."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
